@@ -7,7 +7,6 @@ import {
 import {
   createUser,
   getAllUsers,
-  getUserById,
   updateUser,
   deleteUser,
 } from "../controllers/userController.js";
@@ -23,7 +22,6 @@ router.post(
   createUser,
 );
 router.get("/", requireAuth, authorizeRoles("admin"), getAllUsers);
-router.get("/:id", requireAuth, authorizeRoles("admin"), getUserById);
 router.put(
   "/:id",
   requireAuth,
@@ -34,5 +32,3 @@ router.put(
 router.delete("/:id", requireAuth, authorizeRoles("admin"), deleteUser);
 
 export default router;
-
-
