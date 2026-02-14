@@ -12,9 +12,7 @@ import TaskDetails from "./pages/TaskDetails";
 import TaskEdit from "./pages/TaskEdit";
 import Users from "./pages/Users";
 import NotFound from "./pages/NotFound";
-
 import { useAuth } from "./context/AuthContext";
-
 function HomeRedirect() {
   const { isAuthenticated } = useAuth();
   return <Navigate to={isAuthenticated ? "/tasks" : "/login"} replace />;
